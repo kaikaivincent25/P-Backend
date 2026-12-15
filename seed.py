@@ -15,7 +15,14 @@ from sqlalchemy import select
 
 from app.database import AsyncSessionLocal
 from app.models.profile import AvailabilityStatus, Profile, SocialLink, SocialPlatform
-from app.models.project import Project, ProjectImage
+from app.models.project import (
+    Project,
+    ProjectImage,
+    ProjectMetric,
+    ProjectSection,
+    ProjectSectionType,
+    ProjectStatus,
+)
 from app.models.skill import Skill, SkillCategory, SkillProficiency
 
 
@@ -142,11 +149,35 @@ async def seed_projects(db, skill_map: dict[str, Skill]):
             repo_url="https://github.com/kaikaivincent25/P-Backend",
             live_url="https://kaikaivincentwebsite-pi.vercel.app",
             featured=True,
+            is_published=True,
+            status=ProjectStatus.completed,
+            role="Full-stack developer",
+            project_type="Portfolio platform",
+            problem="A portfolio needs to present engineering work clearly without requiring code changes for every content update.",
+            solution="A React frontend, async FastAPI API, PostgreSQL database, and private dashboard provide a manageable full-stack portfolio CMS.",
+            architecture_summary="React routes consume public FastAPI endpoints, while authenticated dashboard requests manage profile, project, and message data.",
+            challenge="Balancing an editorial visual identity with strong accessibility, reliable fallback behavior, and maintainable content editing.",
+            outcome="The portfolio now supports dynamic project case studies, secure contact handling, and an owner-managed content workflow.",
+            team_size=1,
+            display_order=1,
         )
 
         # Attach skill tags dynamically
         tagged_skills = ["FastAPI", "Python", "PostgreSQL", "React", "Tailwind CSS"]
         project.stack_tags = [skill_map[s] for s in tagged_skills if s in skill_map]
+        project.metrics = [
+            ProjectMetric(label="API architecture", value="Async", unit="FastAPI", display_order=1),
+            ProjectMetric(label="Content workflow", value="Private", unit="dashboard", display_order=2),
+            ProjectMetric(label="Database", value="PostgreSQL", unit="Neon", display_order=3),
+        ]
+        project.sections = [
+            ProjectSection(
+                section_type=ProjectSectionType.lesson,
+                heading="What I learned",
+                content="Separating public content from private administration made the portfolio easier to maintain and safer to deploy.",
+                display_order=1,
+            )
+        ]
 
         db.add(project)
         await db.flush()
@@ -163,6 +194,30 @@ async def seed_projects(db, skill_map: dict[str, Skill]):
         db.add_all(images)
         print("✓ Created starter Project case study.")
     else:
+        existing.is_published = True
+        existing.status = ProjectStatus.completed
+        existing.role = "Full-stack developer"
+        existing.project_type = "Portfolio platform"
+        existing.problem = "A portfolio needs to present engineering work clearly without requiring code changes for every content update."
+        existing.solution = "A React frontend, async FastAPI API, PostgreSQL database, and private dashboard provide a manageable full-stack portfolio CMS."
+        existing.architecture_summary = "React routes consume public FastAPI endpoints, while authenticated dashboard requests manage profile, project, and message data."
+        existing.challenge = "Balancing an editorial visual identity with strong accessibility, reliable fallback behavior, and maintainable content editing."
+        existing.outcome = "The portfolio now supports dynamic project case studies, secure contact handling, and an owner-managed content workflow."
+        existing.team_size = 1
+        existing.display_order = 1
+        existing.metrics = [
+            ProjectMetric(label="API architecture", value="Async", unit="FastAPI", display_order=1),
+            ProjectMetric(label="Content workflow", value="Private", unit="dashboard", display_order=2),
+            ProjectMetric(label="Database", value="PostgreSQL", unit="Neon", display_order=3),
+        ]
+        existing.sections = [
+            ProjectSection(
+                section_type=ProjectSectionType.lesson,
+                heading="What I learned",
+                content="Separating public content from private administration made the portfolio easier to maintain and safer to deploy.",
+                display_order=1,
+            )
+        ]
         print("i Sample project already exists, skipping...")
     retail_slug = "retail-shop-information-system"
     stmt = select(Project).where(Project.slug == retail_slug)
@@ -175,6 +230,17 @@ async def seed_projects(db, skill_map: dict[str, Skill]):
             description="A retail shop information system I have built and deployed. I am continuing to improve its features and user experience.",
             live_url="https://retailshop-information-system.vercel.app/",
             featured=True,
+            is_published=True,
+            status=ProjectStatus.maintained,
+            role="Full-stack developer",
+            project_type="Retail operations system",
+            problem="Small retail operations need a simple way to organize shop information and keep everyday workflows visible.",
+            solution="A deployed React and FastAPI system provides a practical interface backed by structured PostgreSQL data.",
+            architecture_summary="A React interface communicates with FastAPI services backed by PostgreSQL, with the project continuing to evolve in production.",
+            challenge="Improving the system without disrupting existing workflows while keeping the interface understandable for everyday use.",
+            outcome="The project is deployed and continues to receive focused usability and feature improvements.",
+            team_size=1,
+            display_order=2,
         )
         retail_project.stack_tags = [
             skill_map[name] for name in ["React", "FastAPI", "PostgreSQL"] if name in skill_map
@@ -184,6 +250,17 @@ async def seed_projects(db, skill_map: dict[str, Skill]):
     else:
         retail_project.live_url = "https://retailshop-information-system.vercel.app/"
         retail_project.featured = True
+        retail_project.is_published = True
+        retail_project.status = ProjectStatus.maintained
+        retail_project.role = "Full-stack developer"
+        retail_project.project_type = "Retail operations system"
+        retail_project.problem = "Small retail operations need a simple way to organize shop information and keep everyday workflows visible."
+        retail_project.solution = "A deployed React and FastAPI system provides a practical interface backed by structured PostgreSQL data."
+        retail_project.architecture_summary = "A React interface communicates with FastAPI services backed by PostgreSQL, with the project continuing to evolve in production."
+        retail_project.challenge = "Improving the system without disrupting existing workflows while keeping the interface understandable for everyday use."
+        retail_project.outcome = "The project is deployed and continues to receive focused usability and feature improvements."
+        retail_project.team_size = 1
+        retail_project.display_order = 2
         print("Updated Retail Shop Information System project.")
 
 

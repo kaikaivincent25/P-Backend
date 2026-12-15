@@ -100,6 +100,13 @@ Visit `http://localhost:8000/docs`.
 | GET | `/api/skills/` | public | ordered by category, display_order |
 | GET | `/api/projects/` | public | `?featured=true`, `?stack=<skill>` |
 | GET | `/api/projects/{slug}/` | public | full detail + gallery |
+| GET | `/api/projects/admin/` | admin | all projects, including drafts |
+| POST | `/api/projects/` | admin | create project case study |
+| PATCH | `/api/projects/{id}/` | admin | update project case study |
+| DELETE | `/api/projects/{id}/` | admin | delete project |
+| POST | `/api/skills/` | admin | create skill |
+| PATCH | `/api/skills/{id}/` | admin | update skill |
+| DELETE | `/api/skills/{id}/` | admin | delete skill |
 | POST | `/api/contact/` | public, rate-limited | honeypot-protected |
 | GET | `/api/messages/` | `X-API-Key` or admin bearer token | `?status=new\|read\|replied\|archived` |
 | PATCH | `/api/messages/{id}/` | `X-API-Key` or admin bearer token | update status only |
